@@ -1,0 +1,346 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+}
+
+/* Gift Box Styles */
+.gift-box {
+    width: 200px;
+    height: 200px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    animation: float 3s ease-in-out infinite;
+}
+
+.gift-box:hover {
+    transform: scale(1.1);
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+.box-body {
+    width: 200px;
+    height: 150px;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+    position: absolute;
+    bottom: 0;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    transition: all 0.5s ease;
+}
+
+.box-lid {
+    width: 220px;
+    height: 50px;
+    background: linear-gradient(135deg, #ff8787 0%, #ff6b9d 100%);
+    position: absolute;
+    top: 0;
+    left: -10px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    transition: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    transform-origin: bottom;
+}
+
+/* Ribbons */
+.ribbon-vertical {
+    width: 40px;
+    height: 150px;
+    background: linear-gradient(to right, #ffd93d 0%, #ffed4e 100%);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.ribbon-vertical::before {
+    content: '';
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #ffd93d 0%, #ffed4e 100%);
+    position: absolute;
+    top: -20px;
+    left: 0;
+    border-radius: 50%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.ribbon-top {
+    width: 40px;
+    height: 50px;
+    background: linear-gradient(to right, #ffd93d 0%, #ffed4e 100%);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Surprise Message */
+.surprise-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 60px 80px;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    pointer-events: none;
+    z-index: 100;
+}
+
+.title {
+    font-size: 3.5rem;
+    color: #667eea;
+    margin-bottom: 20px;
+    animation: none;
+}
+
+.message {
+    font-size: 1.5rem;
+    color: #764ba2;
+    margin-bottom: 30px;
+}
+
+.sub-message {
+    font-size: 1rem;
+    color: #888;
+    margin-top: 30px;
+}
+
+/* Stars Animation */
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: gold;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    opacity: 0;
+}
+
+.star:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+.star:nth-child(2) { top: 20%; right: 15%; animation-delay: 0.2s; }
+.star:nth-child(3) { top: 60%; left: 5%; animation-delay: 0.4s; }
+.star:nth-child(4) { bottom: 15%; right: 10%; animation-delay: 0.6s; }
+.star:nth-child(5) { top: 40%; left: 20%; animation-delay: 0.1s; }
+.star:nth-child(6) { top: 30%; right: 25%; animation-delay: 0.3s; }
+.star:nth-child(7) { bottom: 25%; left: 15%; animation-delay: 0.5s; }
+.star:nth-child(8) { top: 70%; right: 20%; animation-delay: 0.7s; }
+
+/* Instruction */
+.instruction {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px 30px;
+    border-radius: 50px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    animation: pulse 2s ease-in-out infinite;
+    z-index: 5;
+}
+
+.instruction p {
+    font-size: 1.1rem;
+    color: #667eea;
+    font-weight: 600;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: translateX(-50%) scale(1);
+    }
+    50% {
+        transform: translateX(-50%) scale(1.05);
+    }
+}
+
+/* Confetti */
+.confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    opacity: 0;
+}
+
+.confetti:nth-child(1) { left: 10%; background: #ff6b6b; animation-delay: 0s; }
+.confetti:nth-child(2) { left: 20%; background: #4ecdc4; animation-delay: 0.1s; }
+.confetti:nth-child(3) { left: 30%; background: #ffe66d; animation-delay: 0.2s; }
+.confetti:nth-child(4) { left: 40%; background: #a8e6cf; animation-delay: 0.3s; }
+.confetti:nth-child(5) { left: 50%; background: #ff8b94; animation-delay: 0.4s; }
+.confetti:nth-child(6) { left: 60%; background: #c7ceea; animation-delay: 0.5s; }
+.confetti:nth-child(7) { left: 70%; background: #ffd3b6; animation-delay: 0.6s; }
+.confetti:nth-child(8) { left: 80%; background: #ffaaa5; animation-delay: 0.7s; }
+.confetti:nth-child(9) { left: 15%; background: #b4f8c8; animation-delay: 0.8s; }
+.confetti:nth-child(10) { left: 25%; background: #ffc6ff; animation-delay: 0.9s; }
+.confetti:nth-child(11) { left: 35%; background: #fdfd96; animation-delay: 1s; }
+.confetti:nth-child(12) { left: 45%; background: #9ad1d4; animation-delay: 1.1s; }
+.confetti:nth-child(13) { left: 55%; background: #ff9a9e; animation-delay: 1.2s; }
+.confetti:nth-child(14) { left: 65%; background: #cdb4db; animation-delay: 1.3s; }
+.confetti:nth-child(15) { left: 75%; background: #fec8d8; animation-delay: 1.4s; }
+.confetti:nth-child(16) { left: 85%; background: #a8dadc; animation-delay: 1.5s; }
+.confetti:nth-child(17) { left: 90%; background: #f1c0e8; animation-delay: 1.6s; }
+.confetti:nth-child(18) { left: 5%; background: #cfbaf0; animation-delay: 1.7s; }
+.confetti:nth-child(19) { left: 95%; background: #bee1e6; animation-delay: 1.8s; }
+.confetti:nth-child(20) { left: 50%; background: #ffc8dd; animation-delay: 1.9s; }
+
+/* Interactive Effect using checkbox hack for persistent state */
+input[type="checkbox"] {
+    display: none;
+}
+
+label {
+    cursor: pointer;
+    display: block;
+}
+
+#gift-toggle:checked ~ label .box-lid {
+    transform: rotateX(-120deg) translateY(-50px);
+}
+
+#gift-toggle:checked ~ .surprise-message {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    pointer-events: all;
+}
+
+#gift-toggle:checked ~ .instruction {
+    opacity: 0;
+    transform: translateX(-50%) translateY(20px);
+}
+
+#gift-toggle:checked ~ .confetti-container {
+    opacity: 1;
+}
+
+#gift-toggle:checked ~ .confetti-container .confetti {
+    animation: confetti-fall 3s ease-out forwards;
+}
+
+#gift-toggle:checked ~ .surprise-message .star {
+    animation: star-twinkle 1.5s ease-in-out infinite;
+}
+
+#gift-toggle:checked ~ .surprise-message .title {
+    animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes confetti-fall {
+    0% {
+        opacity: 1;
+        top: -10px;
+        transform: rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        top: 100vh;
+        transform: rotate(720deg);
+    }
+}
+
+@keyframes star-twinkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0) rotate(0deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1) rotate(180deg);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .gift-box {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .box-body {
+        width: 150px;
+        height: 110px;
+    }
+    
+    .box-lid {
+        width: 170px;
+        height: 40px;
+    }
+    
+    .surprise-message {
+        padding: 40px 30px;
+        width: 90%;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    
+    .message {
+        font-size: 1.2rem;
+    }
+    
+    .instruction p {
+        font-size: 0.9rem;
+    }
+}
